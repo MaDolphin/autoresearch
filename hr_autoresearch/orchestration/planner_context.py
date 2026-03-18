@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from hr_autoresearch.artifacts.registry import ArtifactRegistry
 from hr_autoresearch.profiling.scanner import ProfileSummary
@@ -27,17 +28,36 @@ def _summarize_artifacts(workspace: Path, limit: int = 5) -> list[str]:
     return lines
 
 
-def build_planner_context(workspace: str | Path, goal: str, profile: ProfileSummary) -> str:
+def build_planner_context(
+    workspace: str | Path,
+    goal: str,
+    profile: ProfileSummary,
+    adapter: Any | None = None,
+) -> str:
     root = Path(workspace)
-    lines = [
-        f"Goal: {goal}",
-        "",
-        "Profile Summary:",
-        f"- Root: {profile.root}",
-        f"- Total files: {profile.total_files}",
-        f"- Supported files: {profile.supported_files}",
-        f"- File types: {', '.join(profile.file_types) if profile.file_types else 'none'}",
-    ]
+    lines = [f"Goal: {goal}"]
+
+    if adapter is not None:
+        lines.extend(["", f"Domain Adapter: {getattr(adapter, 'name', 'unknown')}"])
+        try:
+            detected = adapter.detect_sources(profile)
+        except Exception:
+            detected = {}
+        if detected:
+            lines.append("Detected Source Buckets:")
+            for key, values in detected.items():
+                lines.append(f"- {key}: {len(values)} files")
+
+    lines.extend(
+        [
+            "",
+            "Profile Summary:",
+            f"- Root: {profile.root}",
+            f"- Total files: {profile.total_files}",
+            f"- Supported files: {profile.supported_files}",
+            f"- File types: {', '.join(profile.file_types) if profile.file_types else 'none'}",
+        ]
+    )
     if profile.files:
         lines.append("- Example files:")
         lines.extend(f"  - {path}" for path in profile.files[:10])

@@ -45,8 +45,9 @@ def create_plan(
     workspace: str | Path,
     mode: str = "stub",
     fallback_policy: str = "ask",
+    adapter: Any | None = None,
 ) -> tuple[ResearchPlan, str]:
-    context = build_planner_context(workspace=workspace, goal=goal, profile=profile)
+    context = build_planner_context(workspace=workspace, goal=goal, profile=profile, adapter=adapter)
 
     try:
         raw_text = PlanningClient(mode=mode).generate_plan_text(goal=goal, context=context, cwd=workspace)
