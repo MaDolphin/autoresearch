@@ -16,6 +16,7 @@ dependencies = [
 ]
 
 [project.scripts]
+data-research = "hr_autoresearch.cli.main:app"
 hr-research = "hr_autoresearch.cli.main:app"
 
 [build-system]
