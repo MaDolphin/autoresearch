@@ -12,6 +12,11 @@ wheels/
 worktrees/
 results/
 queue/
+/.hr-research/
+/plans/
+/reports/
+/artifacts/
+/experiments/
 
 # Agent prompt files (generated per-session by launchers)
 CLAUDE.md
@@ -22,3 +27,7 @@ dev/
 
 # Results file
 results.tsv
+
+# Sensitive local data and local demo workspaces
+source-data/
+demo-hr-real/

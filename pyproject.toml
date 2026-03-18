@@ -1,27 +1,27 @@
 [project]
-name = "autoresearch"
+name = "hr-autoresearch"
 version = "0.1.0"
-description = "Autonomous pretraining research swarm"
+description = "CLI-first HR data autoresearch orchestrator"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "kernels>=0.11.7",
-    "matplotlib>=3.10.8",
-    "numpy>=2.2.6",
-    "pandas>=2.3.3",
-    "pyarrow>=21.0.0",
-    "requests>=2.32.0",
-    "rustbpe>=0.1.0",
-    "tiktoken>=0.11.0",
-    "torch==2.9.1",
+    "claude-agent-sdk>=0.2.0",
+    "markdown>=3.8",
+    "openpyxl>=3.1.5",
+    "pandas>=2.2.3",
+    "pydantic>=2.11.0",
+    "python-docx>=1.1.2",
+    "pyyaml>=6.0.2",
+    "typer>=0.16.0",
 ]
 
-[tool.uv.sources]
-torch = [
-    { index = "pytorch-cu128" },
-]
+[project.scripts]
+data-research = "hr_autoresearch.cli.main:app"
+hr-research = "hr_autoresearch.cli.main:app"
 
-[[tool.uv.index]]
-name = "pytorch-cu128"
-url = "https://download.pytorch.org/whl/cu128"
-explicit = true
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["hr_autoresearch*", "data_research*"]
