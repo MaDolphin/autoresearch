@@ -27,3 +27,7 @@ dev/
 
 # Results file
 results.tsv
+
+# Sensitive local data and local demo workspaces
+source-data/
+demo-hr-real/
