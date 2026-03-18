@@ -24,8 +24,10 @@ def run_command(
     profile = scan_data_dir(data)
     write_yaml(paths.state_dir / "profile.yaml", profile.model_dump())
 
-    plan = create_plan(goal=goal, profile=profile, workspace=workspace)
+    plan, summary = create_plan(goal=goal, profile=profile, workspace=workspace)
     save_plan(plan, paths.plans_dir)
+    if summary:
+        typer.echo(summary)
 
     registry = ArtifactRegistry(paths.state_dir / "artifacts.yaml")
     report = synthesize_report(goal=goal, manifests=[], artifacts=registry.list())

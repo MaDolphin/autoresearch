@@ -34,10 +34,18 @@
 - No graph database, vector store, or durable session database integration yet
 - Local development was verified on macOS using direct pip installs for CLI dependencies because the original repo's CUDA torch setup is not compatible with this machine
 
+## Live planner follow-up notes
+
+- Planner mode is now configurable through `research.yaml` and overridable with `--planner-mode`.
+- Default planner mode remains `stub` for local usability.
+- Live mode requires a working Claude Agent SDK environment plus valid Claude authentication.
+- Current live planner path is intentionally narrow: one planning turn using the fixed `research-planner` agent, returning summary text plus a YAML `ResearchPlan` block.
+- On live planner failure, fallback behavior is governed by `planner.fallback_on_error`; `ask` prompts before using the stub planner.
+
 ## Recommended next implementation steps
 
-1. Replace the planning stub with a real Claude SDK query/client call
+1. Exercise the live planner path in an authenticated environment and tighten prompt/output validation
 2. Add structured specialist execution and YAML manifest extraction from agent output
 3. Expand file loaders for Markdown, DOCX, XLSX, CSV, and text samples into normalized document views
 4. Add session support and richer artifact browsing
-5. Add integration tests around real plan/run flows with deterministic stubs
+5. Add integration tests around real plan/run flows with deterministic stubs and mocked live failures

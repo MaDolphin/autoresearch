@@ -31,9 +31,15 @@ hr-research run --workspace ./demo --data ./data --goal "Analyze JD/PBC alignmen
 hr-research artifacts list --workspace ./demo
 ```
 
+## Planner modes
+
+- Default mode is `stub` so the CLI remains usable without Claude credentials.
+- Use `--planner-mode live` or set `planner.mode: live` in `research.yaml` to invoke the Claude Agent SDK-backed `research-planner` agent.
+- If live planning fails, fallback behavior is controlled by `planner.fallback_on_error`.
+
 ## Known limitations
 
-- The current planner uses a local stub instead of a live Claude SDK planning call.
+- Live planner currently performs a single planning turn only.
 - `run` wires the workflow end-to-end but does not yet execute real specialist agent experiments.
 - Rich extraction from Excel, Word, email, and meeting records is not implemented yet.
 - Artifact storage is filesystem-backed and intentionally lightweight for the MVP.
