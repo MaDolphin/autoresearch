@@ -1,9 +1,0 @@
-from __future__ import annotations
-
-from pathlib import Path
-
-
-def ensure_parent(path: str | Path) -> Path:
-    file_path = Path(path)
-    file_path.parent.mkdir(parents=True, exist_ok=True)
-    return file_path

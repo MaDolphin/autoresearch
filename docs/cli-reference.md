@@ -1,14 +1,10 @@
 # CLI Reference
 
-## Naming note
-
-The primary documented CLI name is now `data-research`. The legacy `hr-research` name remains available for compatibility during the naming transition.
-
 ## `data-research init`
-Initialize a workspace.
+Initialize a project workspace.
 
 ```bash
-data-research init --workspace ./demo
+data-research init --workspace auto-research-project/demo
 ```
 
 Creates:
@@ -24,18 +20,18 @@ Creates:
 Profile input data.
 
 ```bash
-data-research profile --workspace ./demo --data ./data
+data-research profile --workspace auto-research-project/demo --data source-data
 ```
 
 Outputs:
-- `.hr-research/profile.yaml`
-- `reports/profile.md`
+- `auto-research-project/demo/.hr-research/profile.yaml`
+- `auto-research-project/demo/reports/profile.md`
 
 ## `data-research plan`
 Create a research plan.
 
 ```bash
-data-research plan --workspace ./demo --data ./data --goal "Analyze alignment"
+data-research plan --workspace auto-research-project/demo --data source-data --goal "Analyze alignment"
 ```
 
 Important options:
@@ -49,14 +45,8 @@ Important options:
 Run the current end-to-end workflow.
 
 ```bash
-data-research run --workspace ./demo --data ./data --goal "Analyze alignment"
+data-research run --workspace auto-research-project/demo --data source-data --goal "Analyze alignment"
 ```
-
-Important options:
-- `--workspace`
-- `--data`
-- `--goal`
-- `--domain`
 
 Current adapter-backed MVP behavior:
 - writes a plan
@@ -69,14 +59,14 @@ Current adapter-backed MVP behavior:
 List registered artifacts.
 
 ```bash
-data-research artifacts list --workspace ./demo
+data-research artifacts list --workspace auto-research-project/demo
 ```
 
 ## `data-research artifacts show`
 Show one artifact entry.
 
 ```bash
-data-research artifacts show <artifact-id> --workspace ./demo
+data-research artifacts show <artifact-id> --workspace auto-research-project/demo
 ```
 
 ## Notes

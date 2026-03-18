@@ -2,29 +2,43 @@
 
 ## Codebase structure
 
-### `hr_autoresearch/protocols/`
-Data contracts for plans, experiments, artifacts, and reports.
+### `data_research/protocols/`
+Data contracts for plans, experiments, validations, artifacts, and reports.
 
-### `hr_autoresearch/orchestration/`
-Planning, planner context, runner, spawner, and synthesis logic.
+### `data_research/orchestration/`
+Planning, planner context, runner, deterministic demo execution, validation, and synthesis logic.
 
-### `hr_autoresearch/profiling/`
+### `data_research/profiling/`
 Data scanning and summarization.
 
-### `hr_autoresearch/artifacts/`
+### `data_research/artifacts/`
 Filesystem-backed artifact registry and store.
 
-### `hr_autoresearch/reports/`
+### `data_research/reports/`
 Report rendering and writing.
 
-### `hr_autoresearch/sdk/`
+### `data_research/sdk/`
 Claude Agent SDK integration, agent factory, and planner services.
 
-### `hr_autoresearch/agents/`
+### `data_research/agents/`
 Fixed agent prompt templates and dynamic specialist prompt helpers.
 
-### `hr_autoresearch/domains/`
-Domain adapter layer. This is where domain-specific logic belongs.
+### `data_research/domains/`
+Domain adapter layer. Domain-specific logic belongs here.
+
+## Repository conventions
+
+### Framework code
+Framework runtime code lives under `data_research/`.
+
+### Input data
+Local user/sample data lives under `source-data/` and should remain git-ignored.
+
+### Project workspaces
+Framework-created research workspaces should live under `auto-research-project/<project-name>/`.
+
+### Historical files
+Legacy non-framework files live under `archive/legacy-autoresearch/` and are not part of the active framework runtime.
 
 ## Development rules of thumb
 
@@ -37,35 +51,21 @@ Domain adapter layer. This is where domain-specific logic belongs.
 ## Current extension points
 
 ### Planner integration
-- `sdk/client.py`
-- `orchestration/planner.py`
-- `orchestration/planner_context.py`
+- `data_research/sdk/client.py`
+- `data_research/orchestration/planner.py`
+- `data_research/orchestration/planner_context.py`
 
 ### Experiment execution
-- `orchestration/runner.py`
-- `orchestration/spawner.py`
+- `data_research/orchestration/runner.py`
+- `data_research/orchestration/spawner.py`
 - future adapter-backed execution modules
 
 ### Report generation
-- `orchestration/synthesizer.py`
-- `reports/templates.py`
-- `reports/writer.py`
+- `data_research/orchestration/synthesizer.py`
+- `data_research/reports/templates.py`
+- `data_research/reports/writer.py`
 
 ### Domain behavior
-- `domains/base.py`
-- `domains/registry.py`
-- `domains/<name>/adapter.py`
-
-## Current MVP gaps
-
-- `run` does not yet execute real specialist experiments end-to-end
-- planner output still uses a generic stub body in stub mode
-- extraction remains shallow for many file types
-- adapter-backed execution has not yet been completed
-
-## Recommended way to extend
-
-1. Identify whether the change belongs in framework core or a domain adapter
-2. Add or update tests first
-3. Keep documentation aligned with actual behavior
-4. Preserve the research / experiment / report loop as the main product concept
+- `data_research/domains/base.py`
+- `data_research/domains/registry.py`
+- `data_research/domains/<name>/adapter.py`

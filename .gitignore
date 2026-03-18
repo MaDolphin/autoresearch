@@ -17,6 +17,11 @@ queue/
 /reports/
 /artifacts/
 /experiments/
+/validations/
+
+# Framework-created project workspaces
+auto-research-project/*
+!auto-research-project/.gitkeep
 
 # Agent prompt files (generated per-session by launchers)
 CLAUDE.md
