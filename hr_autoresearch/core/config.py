@@ -9,7 +9,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "workspace": ".",
     "data_dir": "./data",
     "planner": {
-        "mode": "live",
+        "mode": "stub",
         "fallback_on_error": "ask",
         "max_turns": 1,
     },
