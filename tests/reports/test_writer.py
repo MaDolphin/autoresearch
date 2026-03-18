@@ -1,5 +1,5 @@
-from hr_autoresearch.reports.writer import write_report_markdown
-from hr_autoresearch.protocols.report import SynthesisReport
+from data_research.reports.writer import write_report_markdown
+from data_research.protocols.report import SynthesisReport
 
 
 def test_write_report_markdown(tmp_path):

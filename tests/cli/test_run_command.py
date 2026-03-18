@@ -1,6 +1,6 @@
 from typer.testing import CliRunner
 
-from hr_autoresearch.cli.main import app
+from data_research.cli.main import app
 
 
 def test_run_command_requires_goal_and_data(tmp_path):

@@ -1,12 +1,12 @@
-from hr_autoresearch.orchestration.runner import register_manifest_artifacts
-from hr_autoresearch.protocols.experiment import (
+from data_research.orchestration.runner import register_manifest_artifacts
+from data_research.protocols.experiment import (
     EvidenceBundle,
     ExperimentInputs,
     ExperimentManifest,
     ExperimentOutputs,
     RepresentationSpec,
 )
-from hr_autoresearch.artifacts.registry import ArtifactRegistry
+from data_research.artifacts.registry import ArtifactRegistry
 
 
 def test_register_manifest_artifacts_adds_keep_core_outputs(tmp_path):

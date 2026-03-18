@@ -1,4 +1,4 @@
-from hr_autoresearch.domains.matching import CoverageRecord
+from data_research.domains.matching import CoverageRecord
 
 
 def test_coverage_record_supports_missing_right_source():

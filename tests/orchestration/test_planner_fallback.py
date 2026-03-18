@@ -1,4 +1,4 @@
-from hr_autoresearch.orchestration.planner import should_fallback_to_stub
+from data_research.orchestration.planner import should_fallback_to_stub
 
 
 def test_should_fallback_to_stub_when_user_accepts(monkeypatch):

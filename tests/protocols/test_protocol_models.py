@@ -1,4 +1,4 @@
-from hr_autoresearch.protocols.plan import ResearchPlan
+from data_research.protocols.plan import ResearchPlan
 
 
 def test_research_plan_round_trip():

@@ -1,5 +1,5 @@
-from hr_autoresearch.domains.hr.adapter import HRDomainAdapter
-from hr_autoresearch.profiling.scanner import ProfileSummary
+from data_research.domains.hr.adapter import HRDomainAdapter
+from data_research.profiling.scanner import ProfileSummary
 
 
 def test_hr_adapter_proposes_alignment_path_when_jd_and_pbc_exist():

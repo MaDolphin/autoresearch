@@ -1,9 +1,9 @@
-from hr_autoresearch.core.paths import WorkspacePaths
-from hr_autoresearch.domains.hr.adapter import HRDomainAdapter
-from hr_autoresearch.orchestration.demo_executor import execute_demo_paths
-from hr_autoresearch.orchestration.runner import save_experiment_manifest, save_validation_report
-from hr_autoresearch.orchestration.validator import validate_demo_results
-from hr_autoresearch.profiling.scanner import scan_data_dir
+from data_research.core.paths import WorkspacePaths
+from data_research.domains.hr.adapter import HRDomainAdapter
+from data_research.orchestration.demo_executor import execute_demo_paths
+from data_research.orchestration.runner import save_experiment_manifest, save_validation_report
+from data_research.orchestration.validator import validate_demo_results
+from data_research.profiling.scanner import scan_data_dir
 
 
 def test_demo_run_persists_experiments_and_validations(tmp_path):

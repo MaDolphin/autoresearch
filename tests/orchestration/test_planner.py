@@ -1,4 +1,4 @@
-from hr_autoresearch.orchestration.planner import parse_plan_manifest
+from data_research.orchestration.planner import parse_plan_manifest
 
 
 def test_parse_plan_manifest_extracts_yaml_block():

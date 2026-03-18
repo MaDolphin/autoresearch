@@ -1,4 +1,4 @@
-from hr_autoresearch.sdk.agent_factory import build_dynamic_agent
+from data_research.sdk.agent_factory import build_dynamic_agent
 
 
 def test_build_dynamic_alignment_agent():

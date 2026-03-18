@@ -1,4 +1,4 @@
-from hr_autoresearch.domains.registry import DomainRegistry
+from data_research.domains.registry import DomainRegistry
 
 
 def test_domain_registry_can_register_adapter():

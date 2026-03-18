@@ -1,7 +1,7 @@
 import tomllib
 from pathlib import Path
 
-from hr_autoresearch import __version__
+from data_research import __version__
 
 
 ROOT = Path(__file__).resolve().parents[1]

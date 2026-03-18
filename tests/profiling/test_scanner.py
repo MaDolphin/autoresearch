@@ -1,4 +1,4 @@
-from hr_autoresearch.profiling.scanner import scan_data_dir
+from data_research.profiling.scanner import scan_data_dir
 
 
 def test_scan_data_dir_groups_supported_files(tmp_path):
