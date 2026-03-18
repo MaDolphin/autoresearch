@@ -10,10 +10,19 @@ from hr_autoresearch.sdk.client import PlanningClient
 from hr_autoresearch.utils.ids import make_id
 from hr_autoresearch.utils.yaml_io import write_yaml
 
+YAML_MARKER = "```yaml"
+
+
+def extract_planner_summary(text: str) -> str:
+    if YAML_MARKER not in text:
+        return text.strip()
+    return text.split(YAML_MARKER, 1)[0].strip()
+
 
 def parse_plan_manifest(text: str) -> ResearchPlan:
-    marker = "```yaml"
-    start = text.index(marker) + len(marker)
+    if YAML_MARKER not in text:
+        raise ValueError("Planner output did not contain a YAML block")
+    start = text.index(YAML_MARKER) + len(YAML_MARKER)
     end = text.index("```", start)
     payload = yaml.safe_load(text[start:end].strip())
     return ResearchPlan(**payload)
