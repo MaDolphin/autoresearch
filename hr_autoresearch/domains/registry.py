@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from hr_autoresearch.domains.hr.adapter import HRDomainAdapter
+
 
 class DomainRegistry:
     def __init__(self) -> None:
@@ -15,3 +17,9 @@ class DomainRegistry:
 
     def list(self) -> list[str]:
         return sorted(self._registry)
+
+
+def build_default_registry() -> DomainRegistry:
+    registry = DomainRegistry()
+    registry.register("hr", HRDomainAdapter())
+    return registry

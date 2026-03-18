@@ -6,6 +6,7 @@ import typer
 
 from hr_autoresearch.artifacts.registry import ArtifactRegistry
 from hr_autoresearch.core.paths import WorkspacePaths
+from hr_autoresearch.domains.registry import build_default_registry
 from hr_autoresearch.orchestration.planner import create_plan, save_plan
 from hr_autoresearch.orchestration.synthesizer import synthesize_report
 from hr_autoresearch.profiling.scanner import scan_data_dir
@@ -17,6 +18,7 @@ def run_command(
     data: Path = typer.Option(..., file_okay=False, dir_okay=True),
     goal: str = typer.Option(...),
     workspace: Path = typer.Option(Path('.'), file_okay=False, dir_okay=True),
+    domain: str | None = typer.Option(None, help="Domain adapter name"),
 ) -> None:
     paths = WorkspacePaths.from_root(workspace)
     paths.create()
@@ -24,7 +26,11 @@ def run_command(
     profile = scan_data_dir(data)
     write_yaml(paths.state_dir / "profile.yaml", profile.model_dump())
 
-    plan, summary = create_plan(goal=goal, profile=profile, workspace=workspace)
+    adapter = None
+    if domain:
+        adapter = build_default_registry().get(domain)
+
+    plan, summary = create_plan(goal=goal, profile=profile, workspace=workspace, adapter=adapter)
     save_plan(plan, paths.plans_dir)
     if summary:
         typer.echo(summary)
