@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import yaml
 
+from hr_autoresearch.orchestration.planner_context import build_planner_context
 from hr_autoresearch.protocols.plan import ResearchPlan
 from hr_autoresearch.profiling.scanner import ProfileSummary
 from hr_autoresearch.sdk.client import PlanningClient
@@ -28,13 +30,36 @@ def parse_plan_manifest(text: str) -> ResearchPlan:
     return ResearchPlan(**payload)
 
 
-def create_plan(goal: str, profile: ProfileSummary, workspace: str | Path) -> ResearchPlan:
-    client = PlanningClient()
-    raw_text = client.generate_plan_text(goal=goal, profile=profile, cwd=workspace)
+def should_fallback_to_stub(policy: str) -> bool:
+    if policy == "always":
+        return True
+    if policy == "never":
+        return False
+    response = input("Live planner failed. Fall back to stub planner? [y/N] ")
+    return response.strip().lower() in {"y", "yes"}
+
+
+def create_plan(
+    goal: str,
+    profile: ProfileSummary,
+    workspace: str | Path,
+    mode: str = "stub",
+    fallback_policy: str = "ask",
+) -> tuple[ResearchPlan, str]:
+    context = build_planner_context(workspace=workspace, goal=goal, profile=profile)
+
+    try:
+        raw_text = PlanningClient(mode=mode).generate_plan_text(goal=goal, context=context, cwd=workspace)
+    except Exception as exc:
+        if mode == "live" and should_fallback_to_stub(fallback_policy):
+            raw_text = PlanningClient(mode="stub").generate_plan_text(goal=goal, context=context, cwd=workspace)
+        else:
+            raise RuntimeError(f"Planner failed in {mode} mode") from exc
+
     plan = parse_plan_manifest(raw_text)
     if plan.plan_id == "plan_stub":
         plan = plan.model_copy(update={"plan_id": make_id("plan")})
-    return plan
+    return plan, extract_planner_summary(raw_text)
 
 
 def save_plan(plan: ResearchPlan, plans_dir: str | Path) -> Path:
