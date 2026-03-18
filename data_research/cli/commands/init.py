@@ -12,5 +12,5 @@ def init_command(workspace: Path = typer.Option(..., file_okay=False, dir_okay=T
     paths = WorkspacePaths.from_root(workspace)
     paths.create()
     config_path = write_default_config(paths.root)
-    typer.echo(f"Initialized HR AutoResearch workspace at {paths.root}")
+    typer.echo(f"Initialized Data Research Framework workspace at {paths.root}")
     typer.echo(f"Config: {config_path}")
