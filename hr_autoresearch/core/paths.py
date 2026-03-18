@@ -10,6 +10,7 @@ class WorkspacePaths:
     state_dir: Path
     plans_dir: Path
     experiments_dir: Path
+    validations_dir: Path
     artifacts_dir: Path
     reports_dir: Path
 
@@ -21,6 +22,7 @@ class WorkspacePaths:
             state_dir=root / ".hr-research",
             plans_dir=root / "plans",
             experiments_dir=root / "experiments",
+            validations_dir=root / "validations",
             artifacts_dir=root / "artifacts",
             reports_dir=root / "reports",
         )
@@ -31,6 +33,7 @@ class WorkspacePaths:
             self.state_dir,
             self.plans_dir,
             self.experiments_dir,
+            self.validations_dir,
             self.artifacts_dir,
             self.reports_dir,
         ]:

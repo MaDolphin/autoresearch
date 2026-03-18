@@ -7,6 +7,7 @@ import yaml
 from hr_autoresearch.artifacts.registry import ArtifactRegistry
 from hr_autoresearch.protocols.artifact import ArtifactEntry
 from hr_autoresearch.protocols.experiment import ExperimentManifest
+from hr_autoresearch.protocols.validation import ValidationReport
 from hr_autoresearch.utils.ids import make_id
 from hr_autoresearch.utils.yaml_io import write_yaml
 
@@ -25,6 +26,11 @@ def parse_experiment_manifest(text: str) -> ExperimentManifest:
 def save_experiment_manifest(manifest: ExperimentManifest, experiments_dir: str | Path) -> Path:
     path = Path(experiments_dir) / f"{manifest.experiment_id}.yaml"
     return write_yaml(path, manifest.model_dump())
+
+
+def save_validation_report(report: ValidationReport, validations_dir: str | Path) -> Path:
+    path = Path(validations_dir) / f"{report.target_id}.yaml"
+    return write_yaml(path, report.model_dump())
 
 
 def register_manifest_artifacts(registry: ArtifactRegistry, manifest: ExperimentManifest) -> None:

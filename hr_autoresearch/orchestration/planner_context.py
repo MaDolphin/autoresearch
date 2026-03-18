@@ -47,6 +47,14 @@ def build_planner_context(
             lines.append("Detected Source Buckets:")
             for key, values in detected.items():
                 lines.append(f"- {key}: {len(values)} files")
+        try:
+            candidate_paths = adapter.propose_paths(goal, profile)
+        except Exception:
+            candidate_paths = []
+        if candidate_paths:
+            lines.append("Candidate Paths:")
+            for path in candidate_paths:
+                lines.append(f"- {path.theme}: {path.hypothesis}")
 
     lines.extend(
         [

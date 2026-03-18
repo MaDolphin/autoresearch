@@ -59,7 +59,8 @@ class HRDomainAdapter:
                 )
             )
 
-        return paths
+        priority = {"jd_pbc_alignment": 0, "skill_overlap": 1, "org_network": 2}
+        return sorted(paths, key=lambda path: priority.get(path.theme, 99))
 
     def build_specialist_specs(self, paths: list[CandidatePath]) -> list[DynamicAgentSpec]:
         specs: list[DynamicAgentSpec] = []
