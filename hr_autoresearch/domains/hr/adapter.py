@@ -62,4 +62,28 @@ class HRDomainAdapter:
         return paths
 
     def build_specialist_specs(self, paths: list[CandidatePath]) -> list[DynamicAgentSpec]:
-        return []
+        specs: list[DynamicAgentSpec] = []
+        for path in paths:
+            objective_map = {
+                "jd_pbc_alignment": "Study role alignment using matched coverage and content overlap between JD and PBC sources.",
+                "skill_overlap": "Study role skill and responsibility overlap using reusable feature views.",
+                "org_network": "Study collaboration structure using communication-derived network views.",
+                "ai_opportunity": "Study which role tasks are likely candidates for AI augmentation.",
+            }
+            input_map = {
+                "jd_pbc_alignment": ["jd_docs", "pbc_workbook"],
+                "skill_overlap": ["jd_docs", "pbc_workbook"],
+                "org_network": ["email_logs", "meeting_notes"],
+                "ai_opportunity": ["jd_docs", "pbc_workbook"],
+            }
+            specs.append(
+                DynamicAgentSpec(
+                    name=f"hr-{path.theme}-agent",
+                    theme=path.theme,
+                    objective=objective_map.get(path.theme, path.hypothesis),
+                    inputs=input_map.get(path.theme, []),
+                    preferred_representation=path.representation,
+                    required_outputs=["experiment_manifest", "markdown_note", "artifact_note"],
+                )
+            )
+        return specs
