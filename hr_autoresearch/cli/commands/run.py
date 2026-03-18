@@ -1,0 +1,34 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import typer
+
+from hr_autoresearch.artifacts.registry import ArtifactRegistry
+from hr_autoresearch.core.paths import WorkspacePaths
+from hr_autoresearch.orchestration.planner import create_plan, save_plan
+from hr_autoresearch.orchestration.synthesizer import synthesize_report
+from hr_autoresearch.profiling.scanner import scan_data_dir
+from hr_autoresearch.reports.writer import write_report_markdown
+from hr_autoresearch.utils.yaml_io import write_yaml
+
+
+def run_command(
+    data: Path = typer.Option(..., file_okay=False, dir_okay=True),
+    goal: str = typer.Option(...),
+    workspace: Path = typer.Option(Path('.'), file_okay=False, dir_okay=True),
+) -> None:
+    paths = WorkspacePaths.from_root(workspace)
+    paths.create()
+
+    profile = scan_data_dir(data)
+    write_yaml(paths.state_dir / "profile.yaml", profile.model_dump())
+
+    plan = create_plan(goal=goal, profile=profile, workspace=workspace)
+    save_plan(plan, paths.plans_dir)
+
+    registry = ArtifactRegistry(paths.state_dir / "artifacts.yaml")
+    report = synthesize_report(goal=goal, manifests=[], artifacts=registry.list())
+    report_path = write_report_markdown(paths.reports_dir, report)
+
+    typer.echo(f"Run complete. Report: {report_path}")
