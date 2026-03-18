@@ -25,6 +25,10 @@ The framework is organized around three concepts:
 
 The current repository, package, and legacy CLI names still reflect an earlier HR-focused validation phase (`hr_autoresearch`, `hr-research`). In the documentation, the framework itself is described generically as the **Data Research Framework**. HR should be understood as the first adapter/example, not the product boundary.
 
+## Repository layout note
+
+Historical files from the original autoresearch training experiment are preserved under `archive/legacy-autoresearch/`. They are retained for reference only and are not part of the active framework runtime.
+
 ## Documentation
 
 - [docs/README.md](docs/README.md) — documentation index
