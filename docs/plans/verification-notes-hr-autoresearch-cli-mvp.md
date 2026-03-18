@@ -5,6 +5,7 @@
 - Targeted pytest suite for the CLI MVP skeleton
 - Smoke CLI flow using a temporary workspace and sample markdown input
 - Manual inspection of generated workspace files
+- Manual review of the framework documentation set
 
 ## Verified behaviors
 
@@ -21,10 +22,11 @@
 - Report markdown files are written
 - `hr-research run` produces a report path
 - `hr-research artifacts list` works with an empty registry
+- Framework/adapters boundary is documented
+- User, developer, adapter, and model/agent integration manuals exist under `docs/`
 
 ## Known limitations in MVP
 
-- Planner execution is currently a local stub and does not yet call the live Claude Agent SDK for planning turns
 - `run` currently synthesizes a report without executing real specialist experiments
 - Dynamic sub-agents are generated but not yet invoked through a full orchestration loop
 - Email ingestion is not implemented; MVP assumes email/meeting content is pre-exported as supported files
@@ -36,7 +38,7 @@
 
 ## Live planner follow-up notes
 
-- Planner mode is now configurable through `research.yaml` and overridable with `--planner-mode`.
+- Planner mode is configurable through `research.yaml` and overridable with `--planner-mode`.
 - Default planner mode remains `stub` for local usability.
 - Live mode requires a working Claude Agent SDK environment plus valid Claude authentication.
 - Current live planner path is intentionally narrow: one planning turn using the fixed `research-planner` agent, returning summary text plus a YAML `ResearchPlan` block.
@@ -44,10 +46,22 @@
 
 ## Framework vs adapter boundary notes
 
-- Framework core remains responsible for research / experiment / report orchestration, protocol models, artifact handling, and planner execution.
-- Domain adapters are now the place for source detection, domain path proposal, and specialist-spec generation.
+- Framework core remains responsible for research / experiment / report orchestration, protocol models, artifact handling, planner execution, and reporting.
+- Domain adapters are the place for source detection, domain path proposal, and specialist-spec generation.
 - The HR adapter is intentionally thin and serves as the first validation target for the framework, not as the final product boundary.
 - Coverage mismatch concepts such as `missing_right_source` are modeled generically so other domains can reuse them.
+
+## Documentation set
+
+- `README.md`
+- `docs/README.md`
+- `docs/overview.md`
+- `docs/user-guide.md`
+- `docs/developer-guide.md`
+- `docs/adapters.md`
+- `docs/models-and-agents.md`
+- `docs/cli-reference.md`
+- `docs/architecture.md`
 
 ## Recommended next implementation steps
 
