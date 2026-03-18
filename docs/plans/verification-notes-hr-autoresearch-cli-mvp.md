@@ -42,10 +42,17 @@
 - Current live planner path is intentionally narrow: one planning turn using the fixed `research-planner` agent, returning summary text plus a YAML `ResearchPlan` block.
 - On live planner failure, fallback behavior is governed by `planner.fallback_on_error`; `ask` prompts before using the stub planner.
 
+## Framework vs adapter boundary notes
+
+- Framework core remains responsible for research / experiment / report orchestration, protocol models, artifact handling, and planner execution.
+- Domain adapters are now the place for source detection, domain path proposal, and specialist-spec generation.
+- The HR adapter is intentionally thin and serves as the first validation target for the framework, not as the final product boundary.
+- Coverage mismatch concepts such as `missing_right_source` are modeled generically so other domains can reuse them.
+
 ## Recommended next implementation steps
 
 1. Exercise the live planner path in an authenticated environment and tighten prompt/output validation
-2. Add structured specialist execution and YAML manifest extraction from agent output
-3. Expand file loaders for Markdown, DOCX, XLSX, CSV, and text samples into normalized document views
-4. Add session support and richer artifact browsing
+2. Make planner output consume adapter-proposed candidate paths instead of the current generic stub plan body
+3. Add structured specialist execution and YAML manifest extraction from agent output
+4. Expand file loaders for Markdown, DOCX, XLSX, CSV, and text samples into normalized document views
 5. Add integration tests around real plan/run flows with deterministic stubs and mocked live failures

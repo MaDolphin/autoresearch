@@ -37,10 +37,28 @@ hr-research artifacts list --workspace ./demo
 - Use `--planner-mode live` or set `planner.mode: live` in `research.yaml` to invoke the Claude Agent SDK-backed `research-planner` agent.
 - If live planning fails, fallback behavior is controlled by `planner.fallback_on_error`.
 
+## Framework and adapter boundaries
+
+Framework core owns:
+- profiling
+- research / experiment / report protocols
+- planner orchestration
+- artifact registration
+- report synthesis
+
+Domain adapters own:
+- source-family detection
+- domain-specific path proposals
+- specialist spec generation
+- domain wording and assumptions
+
+The bundled `source-data` is used to validate framework behavior against messy, incomplete real-world inputs. It is not the definition of the framework itself.
+
 ## Known limitations
 
 - Live planner currently performs a single planning turn only.
 - `run` wires the workflow end-to-end but does not yet execute real specialist agent experiments.
+- HR is the first adapter, not the final scope of the framework.
 - Rich extraction from Excel, Word, email, and meeting records is not implemented yet.
 - Artifact storage is filesystem-backed and intentionally lightweight for the MVP.
 - The original repository's CUDA Torch environment is not used for this CLI-first MVP on macOS.
