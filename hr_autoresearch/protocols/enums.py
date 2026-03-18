@@ -32,3 +32,11 @@ class QuestionTheme(str, Enum):
     AI_OPPORTUNITY = "ai_opportunity"
     ORG_NETWORK = "org_network"
     GENERAL = "general"
+
+
+class CoverageStatus(str, Enum):
+    MATCHED = "matched"
+    MISSING_LEFT_SOURCE = "missing_left_source"
+    MISSING_RIGHT_SOURCE = "missing_right_source"
+    PARTIAL = "partial"
+    UNMATCHABLE = "unmatchable"
