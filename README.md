@@ -31,6 +31,14 @@ hr-research run --workspace ./demo --data ./data --goal "Analyze JD/PBC alignmen
 hr-research artifacts list --workspace ./demo
 ```
 
+## Known limitations
+
+- The current planner uses a local stub instead of a live Claude SDK planning call.
+- `run` wires the workflow end-to-end but does not yet execute real specialist agent experiments.
+- Rich extraction from Excel, Word, email, and meeting records is not implemented yet.
+- Artifact storage is filesystem-backed and intentionally lightweight for the MVP.
+- The original repository's CUDA Torch environment is not used for this CLI-first MVP on macOS.
+
 ## Status
 
 This repository is being repurposed from the original GPU-focused autoresearch prototype into an HR data autoresearch orchestrator.

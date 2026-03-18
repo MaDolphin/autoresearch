@@ -1,0 +1,43 @@
+# HR AutoResearch CLI MVP Verification Notes
+
+## Verification performed
+
+- Targeted pytest suite for the CLI MVP skeleton
+- Smoke CLI flow using a temporary workspace and sample markdown input
+- Manual inspection of generated workspace files
+
+## Verified behaviors
+
+- Package imports succeed from source tree
+- Protocol models round-trip with Pydantic
+- Artifact registry persists YAML-backed entries
+- `hr-research init` creates workspace directories and `research.yaml`
+- `hr-research profile` scans supported files and writes profile outputs
+- `hr-research plan` writes a plan manifest file
+- Fixed Claude SDK agent definitions are created
+- Dynamic specialist factory creates theme-specific agents
+- Experiment manifests parse from YAML blocks
+- Keep-worthy experiment outputs register into artifact registry
+- Report markdown files are written
+- `hr-research run` produces a report path
+- `hr-research artifacts list` works with an empty registry
+
+## Known limitations in MVP
+
+- Planner execution is currently a local stub and does not yet call the live Claude Agent SDK for planning turns
+- `run` currently synthesizes a report without executing real specialist experiments
+- Dynamic sub-agents are generated but not yet invoked through a full orchestration loop
+- Email ingestion is not implemented; MVP assumes email/meeting content is pre-exported as supported files
+- DOCX/XLSX parsing is only represented at scan/profile level; rich field extraction is not implemented yet
+- Artifact registration currently derives metadata from manifest outputs and does not validate file existence
+- Execution is sequential only; no parallel sub-agent dispatch yet
+- No graph database, vector store, or durable session database integration yet
+- Local development was verified on macOS using direct pip installs for CLI dependencies because the original repo's CUDA torch setup is not compatible with this machine
+
+## Recommended next implementation steps
+
+1. Replace the planning stub with a real Claude SDK query/client call
+2. Add structured specialist execution and YAML manifest extraction from agent output
+3. Expand file loaders for Markdown, DOCX, XLSX, CSV, and text samples into normalized document views
+4. Add session support and richer artifact browsing
+5. Add integration tests around real plan/run flows with deterministic stubs

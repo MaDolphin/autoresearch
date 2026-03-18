@@ -12,6 +12,11 @@ wheels/
 worktrees/
 results/
 queue/
+/.hr-research/
+/plans/
+/reports/
+/artifacts/
+/experiments/
 
 # Agent prompt files (generated per-session by launchers)
 CLAUDE.md
