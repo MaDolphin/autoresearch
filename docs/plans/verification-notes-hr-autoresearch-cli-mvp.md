@@ -1,4 +1,4 @@
-# HR AutoResearch CLI MVP Verification Notes
+# Data Research Framework Verification Notes
 
 ## Verification performed
 
@@ -69,4 +69,6 @@
 2. Make planner output consume adapter-proposed candidate paths instead of the current generic stub plan body
 3. Add structured specialist execution and YAML manifest extraction from agent output
 4. Expand file loaders for Markdown, DOCX, XLSX, CSV, and text samples into normalized document views
+5. Add integration tests around real plan/run flows with deterministic stubs and mocked live failures
+mples into normalized document views
 5. Add integration tests around real plan/run flows with deterministic stubs and mocked live failures

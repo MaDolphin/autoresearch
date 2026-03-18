@@ -32,7 +32,7 @@ The framework models coverage and matching generically. Examples include:
 
 This allows the framework to express incomplete source coverage without tying the idea to HR.
 
-## HR as the first adapter
+## HR as the first example adapter
 
 The current HR adapter demonstrates:
 

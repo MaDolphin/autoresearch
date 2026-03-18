@@ -2,7 +2,7 @@
 
 ## Core idea
 
-This framework should not be tied permanently to one model, one agent host, or one CLI shell.
+The Data Research Framework should not be tied permanently to one model, one agent host, or one CLI shell.
 
 Today it includes Claude Agent SDK integration because that is the first implementation path. But the framework concept is broader:
 

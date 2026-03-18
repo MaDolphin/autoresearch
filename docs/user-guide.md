@@ -81,7 +81,7 @@ Example:
 hr-research plan --workspace ./demo --data ./data --goal "Analyze role alignment" --domain hr --planner-mode stub
 ```
 
-## Using the framework on projects beyond HR
+## Using the framework on projects beyond the HR example
 
 To use this framework on another project:
 

@@ -1,5 +1,7 @@
 # Architecture Reference
 
+> Note: current code paths still use the historical `hr_autoresearch` package name, but the architecture described here is framework-generic.
+
 ## Runtime layers
 
 ### CLI layer

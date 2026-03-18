@@ -8,7 +8,7 @@ HR AutoResearch is a reusable auto research framework built around a simple loop
 2. **Experiment** — test one or more paths using structured runs
 3. **Report** — summarize evidence, limits, and next steps
 
-The framework is validated first with HR data, but it is not limited to HR. HR is the first domain adapter, not the framework boundary.
+The framework is validated first with an HR adapter and sample data, but it is not limited to HR. HR is the first domain adapter, not the framework boundary.
 
 ## What problem it solves
 

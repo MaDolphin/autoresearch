@@ -1,6 +1,6 @@
-# HR AutoResearch
+# Data Research Framework
 
-CLI-first framework for goal-driven auto research, validated first with HR data.
+CLI-first framework for goal-driven data research, validated first with an HR adapter and sample data.
 
 ## What it does
 
@@ -87,7 +87,7 @@ The framework is not tied permanently to one AI agent host or one LLM model. Cla
 
 - Live planner currently performs a single planning turn only.
 - `run` wires the workflow end-to-end but does not yet execute real specialist agent experiments.
-- HR is the first adapter, not the final scope of the framework.
+- HR is the first adapter/example, not the final scope of the framework.
 - Rich extraction from Excel, Word, email, and meeting records is not implemented yet.
 - Artifact storage is filesystem-backed and intentionally lightweight for the MVP.
 - The original repository's CUDA Torch environment is not used for this CLI-first MVP on macOS.

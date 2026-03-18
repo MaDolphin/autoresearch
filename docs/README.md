@@ -1,4 +1,4 @@
-# HR AutoResearch Documentation
+# Data Research Framework Documentation
 
 This documentation set explains the framework from four angles:
 
