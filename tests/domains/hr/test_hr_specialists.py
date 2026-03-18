@@ -1,5 +1,5 @@
-from hr_autoresearch.domains.hr.adapter import HRDomainAdapter
-from hr_autoresearch.protocols.plan import CandidatePath
+from data_research.domains.hr.adapter import HRDomainAdapter
+from data_research.protocols.plan import CandidatePath
 
 
 def test_hr_adapter_builds_alignment_specialist_spec():

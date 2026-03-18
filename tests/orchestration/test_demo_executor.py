@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from hr_autoresearch.domains.hr.adapter import HRDomainAdapter
-from hr_autoresearch.orchestration.demo_executor import execute_demo_paths
-from hr_autoresearch.profiling.scanner import scan_data_dir
+from data_research.domains.hr.adapter import HRDomainAdapter
+from data_research.orchestration.demo_executor import execute_demo_paths
+from data_research.profiling.scanner import scan_data_dir
 
 
 def test_demo_executor_returns_primary_and_secondary_results(tmp_path):

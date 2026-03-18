@@ -1,4 +1,4 @@
-from hr_autoresearch.agents.fixed_agents import build_fixed_agents
+from data_research.agents.fixed_agents import build_fixed_agents
 
 
 def test_build_fixed_agents_includes_planner():

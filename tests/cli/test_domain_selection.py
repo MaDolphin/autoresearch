@@ -1,5 +1,5 @@
 from typer.testing import CliRunner
-from hr_autoresearch.cli.main import app
+from data_research.cli.main import app
 
 
 def test_plan_command_accepts_domain_override(tmp_path):

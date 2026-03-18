@@ -1,5 +1,5 @@
-from hr_autoresearch.artifacts.registry import ArtifactRegistry
-from hr_autoresearch.protocols.artifact import ArtifactEntry
+from data_research.artifacts.registry import ArtifactRegistry
+from data_research.protocols.artifact import ArtifactEntry
 
 
 def test_registry_persists_entries(tmp_path):

@@ -1,5 +1,5 @@
-from hr_autoresearch.orchestration.planner_context import build_planner_context
-from hr_autoresearch.profiling.scanner import ProfileSummary
+from data_research.orchestration.planner_context import build_planner_context
+from data_research.profiling.scanner import ProfileSummary
 
 
 def test_build_planner_context_includes_profile_and_goal(tmp_path):

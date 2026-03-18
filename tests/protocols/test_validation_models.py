@@ -1,4 +1,4 @@
-from hr_autoresearch.protocols.validation import ValidationCheck, ValidationReport
+from data_research.protocols.validation import ValidationCheck, ValidationReport
 
 
 def test_validation_report_round_trip():

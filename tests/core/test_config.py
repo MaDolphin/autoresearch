@@ -1,4 +1,4 @@
-from hr_autoresearch.core.config import load_config, resolve_planner_mode
+from data_research.core.config import load_config, resolve_planner_mode
 
 
 def test_cli_planner_mode_overrides_config(tmp_path):

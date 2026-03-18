@@ -1,5 +1,5 @@
-from hr_autoresearch.sdk.client import StubPlannerService
-from hr_autoresearch.orchestration.planner import parse_plan_manifest
+from data_research.sdk.client import StubPlannerService
+from data_research.orchestration.planner import parse_plan_manifest
 
 
 def test_stub_planner_service_returns_yaml_block():

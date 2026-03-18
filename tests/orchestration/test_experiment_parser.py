@@ -1,4 +1,4 @@
-from hr_autoresearch.orchestration.runner import parse_experiment_manifest
+from data_research.orchestration.runner import parse_experiment_manifest
 
 
 def test_parse_experiment_manifest_extracts_yaml_block():

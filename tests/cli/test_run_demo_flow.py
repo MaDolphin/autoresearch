@@ -1,6 +1,6 @@
 from typer.testing import CliRunner
 
-from hr_autoresearch.cli.main import app
+from data_research.cli.main import app
 
 
 runner = CliRunner()
