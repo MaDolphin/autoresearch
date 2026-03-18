@@ -1,6 +1,7 @@
 import typer
 
 from hr_autoresearch.cli.commands.init import init_command
+from hr_autoresearch.cli.commands.plan import plan_command
 from hr_autoresearch.cli.commands.profile import profile_command
 
 app = typer.Typer(help="HR AutoResearch CLI")
@@ -13,6 +14,7 @@ def main() -> None:
 
 app.command("init")(init_command)
 app.command("profile")(profile_command)
+app.command("plan")(plan_command)
 
 
 if __name__ == "__main__":
