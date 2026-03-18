@@ -12,15 +12,24 @@ This project turns heterogeneous HR source material into a research workflow:
 - run structured experiments over candidate representations
 - save artifacts, manifests, and synthesized reports
 
-## MVP direction
-
-The first milestone focuses on a CLI workflow:
+## MVP commands
 
 - `hr-research init`
 - `hr-research profile`
 - `hr-research plan`
 - `hr-research run`
-- `hr-research artifacts`
+- `hr-research artifacts list`
+- `hr-research artifacts show`
+
+## Quickstart
+
+```bash
+hr-research init --workspace ./demo
+hr-research profile --workspace ./demo --data ./data
+hr-research plan --workspace ./demo --data ./data --goal "Analyze JD/PBC alignment"
+hr-research run --workspace ./demo --data ./data --goal "Analyze JD/PBC alignment"
+hr-research artifacts list --workspace ./demo
+```
 
 ## Status
 
