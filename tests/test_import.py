@@ -16,3 +16,9 @@ def test_cli_entry_points_include_new_and_legacy_names():
     scripts = pyproject["project"]["scripts"]
     assert "data-research" in scripts
     assert "hr-research" in scripts
+
+
+def test_generic_cli_module_imports():
+    from data_research.cli.main import app
+
+    assert app is not None
