@@ -1,1 +1,1 @@
-"""CLI package for HR AutoResearch."""
+"""CLI package for the Data Research Framework."""

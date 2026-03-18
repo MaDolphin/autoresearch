@@ -6,12 +6,12 @@ from data_research.cli.commands.plan import plan_command
 from data_research.cli.commands.profile import profile_command
 from data_research.cli.commands.run import run_command
 
-app = typer.Typer(help="HR AutoResearch CLI")
+app = typer.Typer(help="Data Research Framework CLI")
 
 
 @app.callback()
 def main() -> None:
-    """HR AutoResearch command group."""
+    """Data Research Framework command group."""
 
 
 app.command("init")(init_command)

@@ -2,7 +2,7 @@
 
 ## What this framework is
 
-HR AutoResearch is a reusable auto research framework built around a simple loop:
+The Data Research Framework is a reusable auto research framework built around a simple loop:
 
 1. **Research** — understand a goal and propose candidate paths
 2. **Experiment** — test one or more paths using structured runs
